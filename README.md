@@ -2,60 +2,67 @@
 
 <h1>AnuBots</h1>
 
-<h3>We do not just deploy robots. We build the engineering that makes them work.</h3>
+<h3>We do not just deploy robots.<br/>We build the engineering that makes them work.</h3>
 
-<img src="./assets/t2-wave.gif" alt="A humanoid robot, articulated and animated by our own rigging pipeline, raising one arm" width="360" />
+<img src="./assets/t2-wave.gif" alt="A humanoid robot raising one arm, articulated and animated by our own pipeline" width="340" />
 
-<p><strong>Articulated and animated by our own pipeline, from the manufacturer's kinematic model.</strong><br/>
-Not a stock render. Not a purchased asset. Built, rigged and rendered in house.</p>
+<p><strong>Articulated, rigged and rendered in house, from the manufacturer's kinematic model.</strong><br/>
+Not a stock render. Not a purchased asset. Written, measured and debugged by us.</p>
 
 [![Website](https://img.shields.io/badge/anubots.ai-0984e3?style=for-the-badge&logoColor=white)](https://www.anubots.ai/)
-[![Research](https://img.shields.io/badge/35_research_lanes-6c5ce7?style=for-the-badge&logoColor=white)](#research)
-[![Journal](https://img.shields.io/badge/329_logged_runs-00b894?style=for-the-badge&logoColor=white)](#research)
-[![Honest](https://img.shields.io/badge/165_recorded_failures-e17055?style=for-the-badge&logoColor=white)](#research)
-[![Location](https://img.shields.io/badge/Jacksonville,_FL-2d3436?style=for-the-badge&logoColor=white)](#contact)
+[![Twin pipeline](https://img.shields.io/badge/12_platforms_modelled-0984e3?style=for-the-badge&logoColor=white)](#engineering)
+[![Research lanes](https://img.shields.io/badge/35_research_lanes-6c5ce7?style=for-the-badge&logoColor=white)](#research)
+[![Logged runs](https://img.shields.io/badge/329_logged_runs-00b894?style=for-the-badge&logoColor=white)](#research)
+[![Failures](https://img.shields.io/badge/165_recorded_failures-e17055?style=for-the-badge&logoColor=white)](#research)
+[![Jacksonville](https://img.shields.io/badge/Jacksonville,_FL-2d3436?style=for-the-badge&logoColor=white)](#contact)
 
 </div>
 
 ---
 
+<div align="center">
+
+### Twelve platforms modelled. From floor scrubbers to a humanoid.
+
+<img src="./assets/twins-montage.png" alt="Robot platforms modelled by AnuBots: humanoids, commercial floor scrubbers and a NAO" width="880" />
+
+</div>
+
 ## What we actually are
 
-AnuBots is a robotics engineering group that also deploys. That distinction matters, because it is the difference between renting you a machine and being able to fix, extend and integrate it.
+AnuBots is a robotics engineering group that also deploys. That distinction is the whole point, because it is the difference between renting you a machine and being able to fix, extend and integrate it.
 
-We own the whole stack above the robot: the twin models, the rigging, the simulation, the fleet software, the research that decides whether a claim is true. When a deployment needs something no vendor sells, we build it. When a vendor's published number does not survive arithmetic, we find that out before a customer does.
+We own the entire stack above the robot: the twin models, the rigging, the simulation, the fleet software, and the research that decides whether a claim is true before a customer hears it. When a deployment needs something no vendor sells, we build it. When a published number does not survive arithmetic, we find that out on our own time rather than on yours.
 
 AnuBots is the robotics division of **AnuVision**, a technology and systems integration company in Jacksonville, Florida.
-
-<div align="center">
-<img src="./assets/twins-montage.png" alt="Six robot platforms modelled by AnuBots: two humanoid states, two commercial floor scrubbers, a NAO, and a humanoid mid gesture" width="900" />
-<br/>
-<sub>Twelve platforms modelled to date, from floor scrubbers to a 22 degree of freedom humanoid.</sub>
-</div>
 
 ## Engineering
 
 ### Robot twin pipeline
 
-We build three dimensional reference models of every platform we carry, sourced from manufacturer kinematic descriptions, technical drawings and our own field photography of the units we own.
+We model every platform we carry in three dimensions, sourced from manufacturer kinematic descriptions, technical drawings, and our own field photography of the units we own.
 
-The pipeline runs from a robot's own kinematic description through to an articulated rig and finished render. It computes world transforms per link on every frame rather than relying on a scene graph, because a parented part rotates about its parent's origin and real mesh origins do not sit on link origins. We learned that one the hard way, from a torso that detached from its pelvis.
+The pipeline runs from a robot's own kinematic description through to an articulated rig and a finished render. It computes world transforms per link on every frame rather than leaning on a scene graph, because a parented part rotates about its parent's origin and real mesh origins do not sit on link origins. We learned that from a torso that detached from its pelvis, and we found the fix by measuring which joint actually moved the limb rather than trusting its name.
 
-Twelve platforms are modelled. The animation at the top of this page came out of it.
-
-### Fleet knowledge system
-
-Searchable, sourced answers about every platform we carry, assembled from manufacturer manuals and our own field experience. Every answer cites the manual page or field note it came from. When the sources disagree, we say so rather than picking one.
+<div align="center">
+<img src="./assets/exploded-panel.png" alt="Exploded engineering views of two commercial floor scrubbers with every part labelled" width="900" />
+<br/>
+<sub>Exploded assemblies. Every part named, every subsystem separable, generated from our own models.</sub>
+</div>
 
 ### Simulation before hardware
 
-Controllers are exercised in simulation before anything moves on a real robot, with the perturbations and the failure criteria written down in advance. If a controller has not survived the perturbation ladder, it does not get a hardware run.
+Controllers are exercised in simulation before anything moves on a real robot, with the perturbation ladder and the failure criteria written down in advance. A controller that has not survived simulation does not get a hardware run. We would rather find the problem in a scene file than next to a customer's customers.
+
+### Fleet knowledge system
+
+Searchable, sourced answers about every platform we carry, assembled from manufacturer manuals and our own field notes. Every answer cites the page or the note it came from. When two sources disagree, we say so instead of quietly picking one.
 
 ### Applied autonomy research
 
-Vision and language models running on robot hardware, for units that need to interpret their surroundings and respond to people rather than follow a fixed route.
+Vision and language models running on robot hardware, for units that need to read their surroundings and respond to people rather than repeat a fixed route.
 
-Primarily Python, with local and cloud AI models, REST integrations, embedded Linux, and Android tooling.
+Primarily Python, with local and cloud AI models, REST integrations, embedded Linux and Android tooling.
 
 ## Research
 
@@ -66,25 +73,51 @@ Primarily Python, with local and cloud AI models, REST integrations, embedded Li
 | **35** | **329** | **395** |
 | research lanes | logged evaluation runs | graded claims |
 | **172** | **165** | **30%** |
-| passed their bar | failed their bar | of our record is failure |
+| passed their bar | failed their bar | **of our record is failure** |
 
 </div>
 
 **Read that table again.** Nearly a third of the results in our own research record are failures we wrote down, each traced back to the file and line where the evidence lives.
 
-Most organisations publish what worked. That produces a record where everything succeeds, which means the record tells you nothing. A number that has survived a genuine attempt to disprove it is worth more than one that has only ever been asserted, and the only way to know which you have is to keep the failures.
+Most organisations publish what worked. That produces a record in which everything succeeds, which means the record tells you nothing. A number that has survived a genuine attempt to disprove it is worth more than one that has only ever been asserted, and the only way to know which one you are holding is to keep the failures.
 
 ### What the programme has produced
 
-**Measuring which joint actually does the job.** We needed to know which joint lifted a humanoid's arm. The joint named for it moved the wrist 0.061 m. A differently named joint moved it 0.807 m, thirteen times further, because the arm extends along one axis and rotating about that axis only twists it. Every animation we produce now starts from a measured axis map rather than an assumption.
+**Measuring which joint actually does the job.** We needed to know which joint lifted a humanoid's arm, so we stopped guessing and measured it. The joint named for the job moved the wrist **0.061 m**. A differently named joint moved it **0.807 m**, thirteen times further, because the arm extends along one axis and rotating about that axis merely twists it. Every animation we produce now starts from a measured axis map.
 
-**Validating a model against a photograph.** We built a method that scores how well a 3D model matches a photograph of the real machine. Our first version was worse than useless: a deliberately wrong robot scored three times higher than the correct one, and its pass threshold sat above every value it could produce. We found that by testing it against a known-bad pairing. The replacement separates correct matches from wrong ones cleanly, and we know that because we measured it rather than looking at it.
+**Validating a model against a photograph.** We built a method that scores how faithfully a 3D model matches a photograph of the real machine. Our first version was worse than useless: a deliberately wrong robot scored **three times higher** than the correct one, and its pass threshold sat above every value it could ever produce. Nothing could pass it and it ranked wrong above right. We found that by testing it against a known-bad pairing, not by looking at it. The replacement separates correct matches from wrong ones cleanly, and we know that because we measured the separation rather than trusting the picture.
 
-**Fault and tolerance behaviour on a production humanoid.** Thermal behaviour at idle, the joint load a leg actually carries, and the sensor drift that shows up before a failure. Recorded as numbers, not impressions.
+**Fault and tolerance behaviour on a production humanoid.** Thermal behaviour at idle, the joint load a leg genuinely carries, and the sensor drift that appears long before a failure does. Recorded as numbers.
 
-**Verified simulation stack.** Confirmed local generation and simulation tooling on our own hardware across the models we carry, so a technique that works on paper is proven to run here before it reaches a customer site.
+**Power draw on a legged platform.** Measured mean joint rate and torque across the leg chain, so a runtime claim can be checked against physics instead of a datasheet.
+
+**Verified local toolchain.** Confirmed model generation and simulation across the platforms we carry, on our own hardware, so a technique proven on paper is proven to run here before it goes anywhere near a customer site.
 
 Research repositories are released here as they are cleared.
+
+## Projects
+
+<div align="center">
+
+| Project | What it is |
+|---|---|
+| **Robot twin pipeline** | Twelve platforms modelled, rigged and rendered from their own kinematic descriptions. The animation above came out of this. |
+| **BoosterStudio** | A no-code behaviour editor for the Booster K1 humanoid: compose behaviour, preview it in simulation, then run it on hardware behind safety gates. |
+| **Research lane system** | Thirty five lanes of structured investigation with an evidence database behind them, a queryable record of what passed, what failed, and why. |
+| **Fleet knowledge system** | Sourced, searchable answers about every platform we carry, built from vendor documentation and our own field experience. |
+| **Field capture tooling** | Phone first capture and documentation for service work in buildings with no usable network, built to survive a lost connection without losing a record. |
+| **Quoting and design engine** | Turns a requirement into a scoped, priced design, with the arithmetic kept in deterministic code and the model kept away from the number. |
+| **Division management platform** | The internal system running research tracking, inventory, scheduling and debugging across the robotics division. |
+
+</div>
+
+## In the field
+
+<div align="center">
+<img src="./assets/scenes-row.png" alt="Robots placed in a school hallway, a school cafeteria, a car dealership showroom and an office lobby" width="880" />
+<br/>
+<sub>Deployment visualisation. The robots are the manufacturer's own product imagery, placed unchanged; the environments are ours.</sub>
+</div>
 
 ## What we deploy
 
