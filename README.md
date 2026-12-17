@@ -1,41 +1,92 @@
 <div align="center">
 
-<!-- Replace with the official logo asset when available -->
-<!-- <img src="./assets/anubots-logo.svg" alt="AnuBots" width="320" /> -->
-
 <h1>AnuBots</h1>
 
-<h3><em>Intelligent Robots. Real World Results.</em></h3>
+<h3>We do not just deploy robots. We build the engineering that makes them work.</h3>
 
-<p><strong>Robots that survive contact with a real building.</strong></p>
+<img src="./assets/t2-wave.gif" alt="A humanoid robot, articulated and animated by our own rigging pipeline, raising one arm" width="360" />
+
+<p><strong>Articulated and animated by our own pipeline, from the manufacturer's kinematic model.</strong><br/>
+Not a stock render. Not a purchased asset. Built, rigged and rendered in house.</p>
 
 [![Website](https://img.shields.io/badge/anubots.ai-0984e3?style=for-the-badge&logoColor=white)](https://www.anubots.ai/)
-[![Contact](https://img.shields.io/badge/hello@anubots.ai-00b894?style=for-the-badge&logoColor=white)](mailto:hello@anubots.ai)
-[![Location](https://img.shields.io/badge/Jacksonville,_FL-6c5ce7?style=for-the-badge&logoColor=white)](#contact)
-
-<br/>
-
-<p>
-We deploy service robots into working buildings, and we build the engineering<br/>
-that keeps them there: fleet systems, telemetry, research tooling,<br/>
-and simulation pipelines that make a claim measurable before it ships.
-</p>
+[![Research](https://img.shields.io/badge/35_research_lanes-6c5ce7?style=for-the-badge&logoColor=white)](#research)
+[![Journal](https://img.shields.io/badge/329_logged_runs-00b894?style=for-the-badge&logoColor=white)](#research)
+[![Honest](https://img.shields.io/badge/165_recorded_failures-e17055?style=for-the-badge&logoColor=white)](#research)
+[![Location](https://img.shields.io/badge/Jacksonville,_FL-2d3436?style=for-the-badge&logoColor=white)](#contact)
 
 </div>
 
 ---
 
-## About
+## What we actually are
 
-Most robot deployments do not fail because the robot is bad. They fail because nobody mapped the building correctly, nobody trained the night shift, and nobody noticed the fleet degrading until a customer complained.
+AnuBots is a robotics engineering group that also deploys. That distinction matters, because it is the difference between renting you a machine and being able to fix, extend and integrate it.
 
-AnuBots exists to close that gap. We select the right platform for a job, install and map it on site, train the staff who will actually live with it, and then keep it running. We also run our own software and research team, which means when a deployment needs something off the shelf software cannot do, we build it rather than work around it.
+We own the whole stack above the robot: the twin models, the rigging, the simulation, the fleet software, the research that decides whether a claim is true. When a deployment needs something no vendor sells, we build it. When a vendor's published number does not survive arithmetic, we find that out before a customer does.
 
-AnuBots is the robotics division of **AnuVision**, a technology and systems integration company based in Jacksonville, Florida.
+AnuBots is the robotics division of **AnuVision**, a technology and systems integration company in Jacksonville, Florida.
+
+<div align="center">
+<img src="./assets/twins-montage.png" alt="Six robot platforms modelled by AnuBots: two humanoid states, two commercial floor scrubbers, a NAO, and a humanoid mid gesture" width="900" />
+<br/>
+<sub>Twelve platforms modelled to date, from floor scrubbers to a 22 degree of freedom humanoid.</sub>
+</div>
+
+## Engineering
+
+### Robot twin pipeline
+
+We build three dimensional reference models of every platform we carry, sourced from manufacturer kinematic descriptions, technical drawings and our own field photography of the units we own.
+
+The pipeline runs from a robot's own kinematic description through to an articulated rig and finished render. It computes world transforms per link on every frame rather than relying on a scene graph, because a parented part rotates about its parent's origin and real mesh origins do not sit on link origins. We learned that one the hard way, from a torso that detached from its pelvis.
+
+Twelve platforms are modelled. The animation at the top of this page came out of it.
+
+### Fleet knowledge system
+
+Searchable, sourced answers about every platform we carry, assembled from manufacturer manuals and our own field experience. Every answer cites the manual page or field note it came from. When the sources disagree, we say so rather than picking one.
+
+### Simulation before hardware
+
+Controllers are exercised in simulation before anything moves on a real robot, with the perturbations and the failure criteria written down in advance. If a controller has not survived the perturbation ladder, it does not get a hardware run.
+
+### Applied autonomy research
+
+Vision and language models running on robot hardware, for units that need to interpret their surroundings and respond to people rather than follow a fixed route.
+
+Primarily Python, with local and cloud AI models, REST integrations, embedded Linux, and Android tooling.
+
+## Research
+
+<div align="center">
+
+| | | |
+|---|---|---|
+| **35** | **329** | **395** |
+| research lanes | logged evaluation runs | graded claims |
+| **172** | **165** | **30%** |
+| passed their bar | failed their bar | of our record is failure |
+
+</div>
+
+**Read that table again.** Nearly a third of the results in our own research record are failures we wrote down, each traced back to the file and line where the evidence lives.
+
+Most organisations publish what worked. That produces a record where everything succeeds, which means the record tells you nothing. A number that has survived a genuine attempt to disprove it is worth more than one that has only ever been asserted, and the only way to know which you have is to keep the failures.
+
+### What the programme has produced
+
+**Measuring which joint actually does the job.** We needed to know which joint lifted a humanoid's arm. The joint named for it moved the wrist 0.061 m. A differently named joint moved it 0.807 m, thirteen times further, because the arm extends along one axis and rotating about that axis only twists it. Every animation we produce now starts from a measured axis map rather than an assumption.
+
+**Validating a model against a photograph.** We built a method that scores how well a 3D model matches a photograph of the real machine. Our first version was worse than useless: a deliberately wrong robot scored three times higher than the correct one, and its pass threshold sat above every value it could produce. We found that by testing it against a known-bad pairing. The replacement separates correct matches from wrong ones cleanly, and we know that because we measured it rather than looking at it.
+
+**Fault and tolerance behaviour on a production humanoid.** Thermal behaviour at idle, the joint load a leg actually carries, and the sensor drift that shows up before a failure. Recorded as numbers, not impressions.
+
+**Verified simulation stack.** Confirmed local generation and simulation tooling on our own hardware across the models we carry, so a technique that works on paper is proven to run here before it reaches a customer site.
+
+Research repositories are released here as they are cleared.
 
 ## What we deploy
-
-Robots we deploy, by the job they do:
 
 | | |
 |---|---|
@@ -47,8 +98,6 @@ Robots we deploy, by the job they do:
 | **Advertising** | Mobile digital signage and in-venue promotion |
 | **STEM and Humanoid** | Education, research, and demonstration platforms |
 
-Representative units from our current lineup:
-
 | Platform | Application |
 |---|---|
 | **KleenBot C30** | Commercial floor cleaning |
@@ -56,7 +105,7 @@ Representative units from our current lineup:
 | **ButlerBot W3** | Service and material transport |
 | **S100** | Multi-purpose service deployment |
 
-The full catalog, including specifications and demo requests, is at [anubots.ai](https://www.anubots.ai/). We also source and support platforms outside this lineup on request.
+The full catalog is at [anubots.ai](https://www.anubots.ai/). We also source and support platforms outside this lineup on request.
 
 ## How a deployment works
 
@@ -75,44 +124,6 @@ graph LR
     style E fill:#00b894,stroke:#55efc4,stroke-width:2px,color:#fff
     style F fill:#00cec9,stroke:#55efc4,stroke-width:3px,color:#fff
 ```
-
-## Engineering
-
-We build the systems our deployments depend on, not just the deployments.
-
-**Robot twin pipeline.** We build three dimensional reference models of every platform we carry, sourced from manufacturer documentation, drawings and our own field photography of the units we own. The pipeline runs from a robot's own kinematic description through to an articulated rig and rendered output, so a platform can be studied, documented and demonstrated without the physical unit in the room. Twelve platforms are modelled to date, from floor scrubbers to a 22 degree of freedom humanoid.
-
-**Fleet knowledge system.** Searchable, sourced answers about every platform we carry, assembled from manufacturer manuals and our own field experience. When a technician asks why a unit behaves a certain way, the answer cites the manual page or the field note it came from, and an unsupported guess is labelled as one.
-
-**Applied autonomy research.** Vision and language models running on robot hardware, for units that need to interpret their surroundings and respond to people rather than follow a fixed route.
-
-**Simulation before hardware.** Controllers are exercised in simulation before anything moves on a real robot, with the perturbations and failure criteria written down in advance.
-
-Primarily Python, with local and cloud AI models, REST integrations, embedded Linux, and Android tooling.
-
-## Research
-
-We run a structured research programme on the robots we own, and we keep a written record of everything we learn, including the parts that did not work.
-
-Current standing:
-
-| | |
-|---|---|
-| Research lanes | **35** |
-| Logged evaluation runs | **329** |
-| Graded claims | **395** |
-| Claims that passed their bar | **172** |
-| **Claims that failed their bar** | **165** |
-
-That last row is the one that matters. Thirty percent of the results in our own record are failures we wrote down, each traced back to the file and line where the evidence lives. Most organisations publish what worked. We publish what did not, because a number that has survived an attempt to disprove it is worth more than one that has only ever been asserted.
-
-Some of what the programme has produced so far:
-
-- A method for measuring which joint on a legged robot actually moves a limb, after finding that the joint named for the job moved the wrist 0.061 m while a differently named joint moved it 0.807 m.
-- A match scoring method for validating a 3D model against a photograph, calibrated against deliberately wrong pairings rather than tuned by eye.
-- A tolerance and fault detection study on a commercially available humanoid, including thermal behaviour at idle and the joint load a leg actually carries.
-
-Research repositories are made public here as they are cleared for release.
 
 ## Contact
 
