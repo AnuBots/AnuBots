@@ -22,7 +22,7 @@ Not a stock render. Not a purchased asset. Written, measured and debugged by us.
 
 <div align="center">
 
-### Twelve platforms modelled. From floor scrubbers to a humanoid.
+### Modelled in house. From commercial floor scrubbers to a 22 degree of freedom humanoid.
 
 <img src="./assets/twins-montage.png" alt="Robot platforms modelled by AnuBots: humanoids, commercial floor scrubbers and a NAO" width="880" />
 
